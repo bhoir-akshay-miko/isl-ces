@@ -1,0 +1,26 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.solid,
+.solid:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.outline,
+.outline:hover {
+  min-height: 54px;
+  border: 1px solid var(--accent-light);
+  color: var(--accent-light);
+}

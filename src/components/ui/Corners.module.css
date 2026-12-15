@@ -1,0 +1,71 @@
+/* The script sets --x/--y (crosshair position), --in-x/--in-y (how far the
+   brackets sit in from the corners), --lines and --brackets (opacity). Without
+   it, the brackets simply rest in the corners. */
+.corners {
+  position: absolute;
+  inset: var(--offset);
+  pointer-events: none;
+}
+
+.vertical,
+.horizontal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--color);
+  opacity: var(--lines, 0);
+}
+
+.vertical {
+  width: 1px;
+  height: 100%;
+  transform: translateX(var(--x, 0));
+}
+
+.horizontal {
+  width: 100%;
+  height: 1px;
+  transform: translateY(var(--y, 0));
+}
+
+.bracket {
+  --dx: var(--in-x, 0px);
+  --dy: var(--in-y, 0px);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border: 0 solid var(--color);
+  opacity: var(--brackets, 1);
+}
+
+.tl {
+  top: 0;
+  left: 0;
+  border-top-width: var(--weight);
+  border-left-width: var(--weight);
+  transform: translate(var(--dx), var(--dy));
+}
+
+.tr {
+  top: 0;
+  right: 0;
+  border-top-width: var(--weight);
+  border-right-width: var(--weight);
+  transform: translate(calc(-1 * var(--dx)), var(--dy));
+}
+
+.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: var(--weight);
+  border-left-width: var(--weight);
+  transform: translate(var(--dx), calc(-1 * var(--dy)));
+}
+
+.br {
+  right: 0;
+  bottom: 0;
+  border-right-width: var(--weight);
+  border-bottom-width: var(--weight);
+  transform: translate(calc(-1 * var(--dx)), calc(-1 * var(--dy)));
+}

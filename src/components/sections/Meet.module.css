@@ -1,0 +1,77 @@
+.meet {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--bg), transparent 18% 82%, var(--bg)),
+    linear-gradient(90deg, rgba(10, 14, 13, 0.72) 30%, rgba(10, 14, 13, 0.3));
+  pointer-events: none;
+}
+
+/* The copy spans the full width once the form wraps below it. */
+@media (max-width: 1040px) {
+  .overlay {
+    background:
+      linear-gradient(to bottom, var(--bg), transparent 18% 82%, var(--bg)), rgba(10, 14, 13, 0.68);
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.copy {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form {
+  position: relative;
+  flex: 1 1 534px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 13, 0.82);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}

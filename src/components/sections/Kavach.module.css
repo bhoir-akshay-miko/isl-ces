@@ -1,0 +1,56 @@
+.kavach {
+  padding: 96px 24px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.media {
+  position: relative;
+  flex: 1 1 468px;
+  padding: 14px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.checks li {
+  position: relative;
+  padding: 12px 14px;
+  background: #000;
+}
+
+.detail {
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cta {
+  align-self: flex-start;
+}

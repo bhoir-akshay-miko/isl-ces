@@ -1,0 +1,38 @@
+.updates {
+  padding: 80px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.copy {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.text {
+  max-width: 520px;
+}
+
+.form {
+  flex: 1 1 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
