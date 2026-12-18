@@ -1,7 +1,5 @@
-import { SubmitButton } from "@/components/ui/Button";
-import field from "@/components/ui/Field.module.css";
-import LeadForm from "@/components/ui/LeadForm";
 import VaporText from "@/components/ui/VaporText";
+import UpdatesForm from "./UpdatesForm";
 import styles from "./Updates.module.css";
 
 export default function Updates() {
@@ -18,22 +16,7 @@ export default function Updates() {
             Unsubscribe any time.
           </p>
         </div>
-        <LeadForm data-reveal className={styles.form} aria-label="Sign up for updates">
-          <label htmlFor="updates-email" className={field.label}>
-            WORK EMAIL
-          </label>
-          <div className={styles.row}>
-            <input
-              id="updates-email"
-              type="email"
-              name="email"
-              placeholder="you@company.com"
-              autoComplete="email"
-              className={`${field.control} ${field.inline}`}
-            />
-            <SubmitButton>Sign up</SubmitButton>
-          </div>
-        </LeadForm>
+        <UpdatesForm />
       </div>
     </section>
   );

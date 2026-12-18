@@ -215,3 +215,17 @@
 .banner .bannerCta {
   min-height: 50px;
 }
+
+@media (max-width: 760px) {
+  .booth {
+    padding: 40px 20px;
+  }
+
+  .inner {
+    gap: 40px;
+  }
+
+  .intro {
+    row-gap: 32px;
+  }
+}

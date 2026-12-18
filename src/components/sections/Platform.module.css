@@ -4,6 +4,10 @@
   padding: 110px 24px;
 }
 
+.background {
+  opacity: 0.5;
+}
+
 .overlay {
   position: absolute;
   inset: 0;
@@ -113,6 +117,11 @@
   box-shadow: 0 0 60px rgba(47, 194, 156, 0.25);
 }
 
+/* Groups the number with the title; on wide screens it adds no box of its own. */
+.top {
+  display: contents;
+}
+
 .stepHead {
   display: flex;
   align-items: baseline;
@@ -208,5 +217,34 @@
 
   .arrow {
     display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .platform {
+    padding: 40px 20px;
+  }
+
+  .head {
+    row-gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  /* Number on the left, title and subtitle beside it. */
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .number {
+    display: block;
+  }
+
+  /* The gate badge moves to the card's top-right corner, out of the number's column. */
+  .badge {
+    position: absolute;
+    top: 22px;
+    right: 20px;
   }
 }

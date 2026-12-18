@@ -1,0 +1,22 @@
+/* Focused by script only, so it needs no ring. */
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  outline: none;
+  scroll-margin: 72px;
+  overflow-wrap: anywhere;
+}
+
+/* Matches the meeting form's panel. */
+.boxed {
+  position: relative;
+  padding: 36px;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 13, 0.82);
+}
+
+.title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.05;
+}

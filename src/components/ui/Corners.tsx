@@ -14,6 +14,8 @@ type Props = {
   color?: string;
   /** Draw only the top-left and bottom-right brackets. */
   diagonal?: boolean;
+  /** Rest in the corners, for boxes that appear when already on screen. */
+  still?: boolean;
 };
 
 /** Eased 0–1 position of `value` between two points. */
@@ -33,12 +35,13 @@ export default function Corners({
   offset = 0,
   color = "var(--accent)",
   diagonal = false,
+  still = false,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || still) return;
     const arm = size + weight;
     return trackScrollProgress(element, (progress, width, height) => {
       const sweep = ramp(progress, 0, 0.5);
@@ -51,7 +54,7 @@ export default function Corners({
       set("--lines", `${ramp(progress, 0, 0.12) * (1 - ramp(progress, 0.6, 0.95)) * 0.8}`);
       set("--brackets", `${ramp(progress, 0.42, 0.55)}`);
     });
-  }, [size, weight]);
+  }, [size, weight, still]);
 
   const vars = {
     "--size": `${size + weight}px`,

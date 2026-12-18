@@ -53,3 +53,17 @@
   gap: 12px;
   margin-top: 6px;
 }
+
+.email {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .whitepaper {
+    padding: 40px 20px;
+  }
+
+  .inner {
+    gap: 36px;
+  }
+}

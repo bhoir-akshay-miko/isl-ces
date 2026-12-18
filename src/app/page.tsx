@@ -17,7 +17,7 @@ export default function Home() {
         <Hero />
         <Booth />
         <Platform />
-        <Kavach />
+        {/* <Kavach /> */}
         <WhitePaper />
         <Meet />
         <Updates />

@@ -1,10 +1,8 @@
 import Image from "next/image";
 import cover from "@/assets/images/whitepaper-cover.png";
-import { SubmitButton } from "@/components/ui/Button";
 import Corners from "@/components/ui/Corners";
-import field from "@/components/ui/Field.module.css";
-import LeadForm from "@/components/ui/LeadForm";
 import VaporText from "@/components/ui/VaporText";
+import WhitePaperForm from "./WhitePaperForm";
 import styles from "./WhitePaper.module.css";
 
 const topics = [
@@ -46,18 +44,7 @@ export default function WhitePaper() {
               </li>
             ))}
           </ul>
-          <LeadForm data-reveal className={styles.form} aria-label="Get the Kavach white paper">
-            <input
-              type="email"
-              name="email"
-              aria-label="Work email"
-              placeholder="Work email"
-              autoComplete="email"
-              className={`${field.control} ${field.inline}`}
-            />
-            <SubmitButton>Send me the white paper</SubmitButton>
-          </LeadForm>
-          <p data-reveal className="fine-print">Free. Launching at CES on January 6, 2027.</p>
+          <WhitePaperForm />
         </div>
       </div>
     </section>

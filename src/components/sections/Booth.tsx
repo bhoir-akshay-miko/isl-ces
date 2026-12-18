@@ -53,7 +53,7 @@ const reasons: Reason[] = [
 export default function Booth() {
   return (
     <section id="booth" className={styles.booth}>
-      <Image src={rock} alt="" fill sizes="100vw" className={`bg-cover ${styles.background}`} />
+      {/* <Image src={rock} alt="" fill sizes="100vw" className={`bg-cover ${styles.background}`} /> */}
       <div className={styles.overlay} />
       <div className={styles.inner}>
         <div className={styles.intro}>
@@ -90,7 +90,7 @@ export default function Booth() {
               Three reasons <VaporText>to stop by</VaporText>
             </h3>
             <div data-reveal className={styles.label}>
-              {site.hall} · BOOTH {site.booth} · JAN 6–9
+              {/* {site.hall} · BOOTH {site.booth} ·*/} JAN 6–9 
             </div>
           </div>
           <div className={styles.cards}>

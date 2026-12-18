@@ -19,11 +19,19 @@ export function TextField({
   name,
   type = "text",
   autoComplete,
-}: BaseProps & { type?: "text" | "email"; autoComplete?: string }) {
+  required,
+}: BaseProps & { type?: "text" | "email"; autoComplete?: string; required?: boolean }) {
   const id = useId();
   return (
     <Field label={label} id={id}>
-      <input id={id} name={name} type={type} autoComplete={autoComplete} className={styles.control} />
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required={required}
+        className={styles.control}
+      />
     </Field>
   );
 }

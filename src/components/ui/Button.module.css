@@ -24,3 +24,9 @@
   border: 1px solid var(--accent-light);
   color: var(--accent-light);
 }
+
+/* While its form is being sent. */
+form[aria-busy="true"] .button {
+  opacity: 0.6;
+  cursor: progress;
+}

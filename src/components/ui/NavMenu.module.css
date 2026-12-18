@@ -1,0 +1,101 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  font-size: 0.95rem;
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition:
+      transform 0.25s,
+      opacity 0.25s;
+  }
+
+  /* The bars fold into a cross. */
+  .root[data-open] .toggle span:first-child {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .root[data-open] .toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .root[data-open] .toggle span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    padding: 8px 24px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
+    font-size: 1.1rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0.25s;
+  }
+
+  .root[data-open] .nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .root .nav > a:not(:last-child) {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav > a:last-child {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle span,
+  .nav {
+    transition: none;
+  }
+}

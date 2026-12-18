@@ -45,15 +45,26 @@
   margin-top: 8px;
 }
 
-.form {
+.panel {
   position: relative;
   flex: 1 1 534px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  justify-content: center;
   padding: 36px;
   border: 1px solid var(--line);
   background: rgba(10, 14, 13, 0.82);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.confirmationEvent {
+  font-weight: 500;
+  color: var(--accent-light);
 }
 
 .row {
@@ -74,4 +85,14 @@
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .meet {
+    padding: 40px 20px;
+  }
+
+  .inner {
+    gap: 36px;
+  }
 }

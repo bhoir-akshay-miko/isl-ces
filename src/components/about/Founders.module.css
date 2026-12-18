@@ -1,0 +1,144 @@
+.founders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* FounderCard sets --x/--y (-0.5 to 0.5) from the pointer's position. */
+.card {
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.card:hover {
+  border-color: var(--glow);
+  box-shadow: 0 24px 60px -28px var(--glow);
+  translate: 0 -6px;
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.texture {
+  opacity: 0.55;
+}
+
+.card:hover .texture {
+  opacity: 0.75;
+}
+
+.initials {
+  position: relative;
+  font-size: clamp(4.5rem, 8vw, 6.5rem);
+  line-height: 1;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 24px 28px;
+}
+
+.role {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.body h3 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.body p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tags li {
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.75rem;
+  color: var(--accent-light);
+}
+
+.quote {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+  margin: 28px 0 0;
+  padding: 34px 38px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.quote blockquote {
+  flex: 1 1 520px;
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.12;
+}
+
+.quote figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.quote strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .founders {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .quote {
+    padding: 28px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .texture {
+    transition:
+      transform 1.6s var(--ease-out),
+      opacity 0.6s;
+  }
+
+  .initials {
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .card:hover .texture {
+    transform: scale(1.1) translate(calc(var(--x, 0) * -12px), calc(var(--y, 0) * -8px));
+  }
+
+  .card:hover .initials {
+    transform: translate(calc(var(--x, 0) * 14px), calc(var(--y, 0) * 10px)) scale(1.05);
+  }
+}

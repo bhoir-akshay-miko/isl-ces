@@ -10,6 +10,9 @@ const LAYERS = 3;
 const GRAINS_PER_PX = 0.17;
 const MAX_GRAINS = 240_000;
 const INTRO_SECONDS = 2.4;
+/** On phones the intro starts partly done, so the grain shows as soon as the page loads. */
+const NARROW_INTRO_START = 0.5;
+const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
 
 const vertexSource = `
 precision highp float;
@@ -36,8 +39,8 @@ vec3 sheet(float u, float v, float layer) {
   float wide = smoothstep(0.7, 1.5, u_aspect);
 
   float x = mix(-1.3, 1.3, u) * reach;
-  float rise = mix(0.45, 1.4, wide) * smoothstep(mix(0.25, 0.4, wide), 1.0, u);
-  float y = mix(-0.85, -0.95, wide) + rise + (layer - 1.0) * 0.16;
+  float rise = mix(1.5, 1.4, wide) * smoothstep(mix(0.2, 0.4, wide), 1.0, u);
+  float y = mix(-0.7, -0.95, wide) + rise + (layer - 1.0) * 0.16;
   y += 0.13 * sin(u * 5.0 - t * 1.6 + layer * 1.9);
 
   float width = mix(0.28, 0.66, smoothstep(0.25, 0.9, u)) * (1.0 - 0.12 * layer);
@@ -156,6 +159,7 @@ function start(canvas: HTMLCanvasElement, host: HTMLElement) {
   let capacity = 0;
   let count = 0;
   let time = 0;
+  let intro = isNarrow() ? NARROW_INTRO_START : 0;
   let burst = 0;
   let burstTarget = 0;
   let frame = 0;
@@ -164,9 +168,8 @@ function start(canvas: HTMLCanvasElement, host: HTMLElement) {
 
   const draw = () => {
     const still = reducedMotion.matches;
-    const intro = still ? 1 : Math.min(time / INTRO_SECONDS, 1);
     gl.uniform1f(uTime, time + 20);
-    gl.uniform1f(uIntro, 1 - (1 - intro) ** 3);
+    gl.uniform1f(uIntro, still ? 1 : 1 - (1 - intro) ** 3);
     gl.uniform1f(uBurst, burst);
     gl.uniform3fv(uTrail, trail);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -174,7 +177,10 @@ function start(canvas: HTMLCanvasElement, host: HTMLElement) {
   };
 
   const tick = (now: number) => {
-    const delta = Math.min((now - last) / 1000, 0.05);
+    const elapsed = (now - last) / 1000;
+    const delta = Math.min(elapsed, 0.05);
+    // Not capped like the rest, so a slow device is not left waiting for it.
+    intro = Math.min(intro + elapsed / INTRO_SECONDS, 1);
     last = now;
     time += delta;
     burstTarget *= Math.exp(-delta * 2.2);

@@ -62,7 +62,7 @@ const steps: Step[] = [
 export default function Platform() {
   return (
     <section id="platform" className={styles.platform}>
-      <ChromaCurrent />
+      <ChromaCurrent className={styles.background} />
       <div className={styles.overlay} />
       <div className={styles.inner}>
         <div className={styles.head}>
@@ -101,13 +101,15 @@ export default function Platform() {
               )}
               <div data-reveal className={gate ? `${styles.step} ${styles.gate}` : styles.step}>
                 <Corners size={16} offset={-1} color={gate ? "var(--accent-light)" : undefined} />
-                <div className={styles.stepHead}>
-                  <span className={`display dust ${styles.number}`}>0{i + 1}</span>
-                  {gate && <span className={`${styles.label} ${styles.badge}`}>THE GATE</span>}
-                </div>
-                <div>
-                  <h3 className={`display ${styles.stepTitle}`}>{title}</h3>
-                  <div className={styles.subtitle}>{subtitle}</div>
+                <div className={styles.top}>
+                  <div className={styles.stepHead}>
+                    <span className={`display dust ${styles.number}`}>0{i + 1}</span>
+                    {gate && <span className={`${styles.label} ${styles.badge}`}>THE GATE</span>}
+                  </div>
+                  <div>
+                    <h3 className={`display ${styles.stepTitle}`}>{title}</h3>
+                    <div className={styles.subtitle}>{subtitle}</div>
+                  </div>
                 </div>
                 <ul className={styles.items}>
                   {items.map(({ name, note }) => (

@@ -54,3 +54,13 @@
 .cta {
   align-self: flex-start;
 }
+
+@media (max-width: 760px) {
+  .kavach {
+    padding: 40px 20px;
+  }
+
+  .inner {
+    gap: 36px;
+  }
+}

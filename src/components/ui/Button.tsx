@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import Link from "next/link";
 import styles from "./Button.module.css";
 
 type Variant = "solid" | "outline";
@@ -10,8 +11,8 @@ export function ButtonLink({
   variant = "solid",
   className,
   ...props
-}: ComponentProps<"a"> & { variant?: Variant }) {
-  return <a className={classes(variant, className)} {...props} />;
+}: ComponentProps<typeof Link> & { variant?: Variant }) {
+  return <Link className={classes(variant, className)} {...props} />;
 }
 
 export function SubmitButton({ className, ...props }: ComponentProps<"button">) {

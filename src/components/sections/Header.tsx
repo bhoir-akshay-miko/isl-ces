@@ -1,6 +1,7 @@
 import Image from "next/image";
 import logo from "@/assets/images/logo.png";
 import { ButtonLink } from "@/components/ui/Button";
+import NavMenu from "@/components/ui/NavMenu";
 import styles from "./Header.module.css";
 
 const links = [
@@ -26,7 +27,7 @@ export default function Header() {
           </a>
           <span className={styles.event}>CES 2027</span>
         </div>
-        <nav aria-label="Main" className={styles.nav}>
+        <NavMenu>
           {links.map(({ href, label }) => (
             <a key={href} href={href}>
               {label}
@@ -35,7 +36,7 @@ export default function Header() {
           <ButtonLink href="#meet" className={styles.cta}>
             Book a meeting
           </ButtonLink>
-        </nav>
+        </NavMenu>
       </div>
     </header>
   );
