@@ -4,8 +4,13 @@ import { shaderBackdrop, TRAIL } from "@/lib/shaderBackdrop";
 import { useGlCanvas } from "@/lib/useGlCanvas";
 import styles from "./Watercolor.module.css";
 
-const fragmentSource = `
+export const fragmentSource = `
+// Some Android GPUs have no highp in fragment shaders; asking for it there fails the compile.
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 
 uniform float u_scale;  // device px per CSS px
 uniform float u_height; // CSS px

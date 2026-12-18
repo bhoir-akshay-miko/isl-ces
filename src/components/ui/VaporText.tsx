@@ -257,34 +257,96 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
     const [texture] = await Promise.all([loadTexture(getComputedStyle(text)), document.fonts.ready]);
     if (signal.aborted) return;
 
-    const gl = canvas.getContext("webgl", { antialias: false, depth: false });
-    const program = gl && createProgram(gl, vertexSource, fragmentSource);
-    if (!gl || !program) return showText();
-
-    const uniform = (name: string) => gl.getUniformLocation(program, name);
-    const uTime = uniform("u_time");
-    const uProgress = uniform("u_progress");
-    const uLeaving = uniform("u_leaving");
-    const uTrail = uniform("u_trail");
-    const uSize = uniform("u_size");
-    const uFont = uniform("u_font");
-    const uDpr = uniform("u_dpr");
-
-    gl.useProgram(program);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.uniform3fv(uniform("u_vapor"), themeColor("--accent"));
-
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    const attribute = (name: string, size: number, type: number, offset: number) => {
-      const location = gl.getAttribLocation(program, name);
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, size, type, type !== gl.FLOAT, BYTES_PER_GRAIN, offset);
+    // The GL state exists only while the phrase is on screen or animating. A page
+    // holds many of these, and phones allow few live WebGL contexts: past the
+    // limit the browser silently kills the oldest ones, which are the page's
+    // background effects.
+    type Gl = {
+      gl: WebGLRenderingContext;
+      program: WebGLProgram;
+      buffer: WebGLBuffer | null;
+      uTime: WebGLUniformLocation | null;
+      uProgress: WebGLUniformLocation | null;
+      uLeaving: WebGLUniformLocation | null;
+      uTrail: WebGLUniformLocation | null;
+      uSize: WebGLUniformLocation | null;
+      uFont: WebGLUniformLocation | null;
+      uDpr: WebGLUniformLocation | null;
     };
-    attribute("a_home", 2, gl.FLOAT, 0);
-    attribute("a_color", 4, gl.UNSIGNED_BYTE, 8);
-    attribute("a_seed", 4, gl.UNSIGNED_BYTE, 12);
+    let state: Gl | null = null;
+    let pending: Promise<Gl | null> | null = null;
+    let lose: WEBGL_lose_context | null = null;
+    let releasing = false;
+
+    const setup = async (): Promise<Gl | null> => {
+      const gl = canvas.getContext("webgl", { antialias: false, depth: false });
+      if (!gl) return null;
+      if (gl.isContextLost()) {
+        // Released earlier: ask for it back and wait until it is usable.
+        if (!lose) return null;
+        const restored = new Promise((resolve) =>
+          canvas.addEventListener("webglcontextrestored", resolve, { once: true, signal }),
+        );
+        lose.restoreContext();
+        await restored;
+        if (signal.aborted) return null;
+      }
+      lose ??= gl.getExtension("WEBGL_lose_context");
+      const program = createProgram(gl, vertexSource, fragmentSource);
+      if (!program) return null;
+
+      const uniform = (name: string) => gl.getUniformLocation(program, name);
+      gl.useProgram(program);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform3fv(uniform("u_vapor"), themeColor("--accent"));
+
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      const attribute = (name: string, size: number, type: number, offset: number) => {
+        const location = gl.getAttribLocation(program, name);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, size, type, type !== gl.FLOAT, BYTES_PER_GRAIN, offset);
+      };
+      attribute("a_home", 2, gl.FLOAT, 0);
+      attribute("a_color", 4, gl.UNSIGNED_BYTE, 8);
+      attribute("a_seed", 4, gl.UNSIGNED_BYTE, 12);
+
+      stale = true;
+      return {
+        gl,
+        program,
+        buffer,
+        uTime: uniform("u_time"),
+        uProgress: uniform("u_progress"),
+        uLeaving: uniform("u_leaving"),
+        uTrail: uniform("u_trail"),
+        uSize: uniform("u_size"),
+        uFont: uniform("u_font"),
+        uDpr: uniform("u_dpr"),
+      };
+    };
+
+    const acquire = () => {
+      if (state) return Promise.resolve(state);
+      pending ??= setup().then((ready) => {
+        pending = null;
+        state = signal.aborted ? null : ready;
+        return state;
+      });
+      return pending;
+    };
+
+    /** Hands the context back to the browser; `acquire` makes a new one when needed. */
+    const release = () => {
+      if (!state || !lose) return;
+      const { gl, buffer, program } = state;
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      state = null;
+      releasing = true;
+      lose.loseContext();
+    };
 
     const trail = new Float32Array(TRAIL * 3);
     let trailIndex = 0;
@@ -296,8 +358,11 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
     let font = 1;
     let dpr = 1;
     let stale = true;
+    let onScreen = false;
 
     const build = () => {
+      if (!state) return false;
+      const { gl, uSize, uFont, uDpr } = state;
       const sample = sampleText(text, canvas, texture);
       if (!sample) return false;
       ({ count, font, dpr } = sample);
@@ -311,7 +376,8 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
     };
 
     const tick = (now: number) => {
-      if (stale && !build()) return showText();
+      if (!state || (stale && !build())) return showText();
+      const { gl, uTime, uProgress, uLeaving, uTrail } = state;
       const delta = Math.min((now - last) / 1000, 0.05);
       last = now;
       time += delta;
@@ -331,7 +397,11 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
       }
 
       // Nothing left in the air: hand back to the real text and stop drawing.
-      if (phase === "formed" && !stirred) return showText();
+      if (phase === "formed" && !stirred) {
+        showText();
+        if (!onScreen) release();
+        return;
+      }
 
       gl.uniform1f(uTime, time);
       gl.uniform1f(uProgress, progress);
@@ -344,10 +414,17 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
       frame = requestAnimationFrame(tick);
     };
 
+    let waking = false;
     const wake = () => {
-      if (frame) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
+      if (frame || waking) return;
+      waking = true;
+      void acquire().then((ready) => {
+        waking = false;
+        if (signal.aborted || frame) return;
+        if (!ready) return showText();
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      });
     };
 
     text.dataset.state = "vapor";
@@ -363,6 +440,20 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
     );
     viewObserver.observe(text);
 
+    // Off screen, finish at once and give the context back.
+    const screenObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen || phase === "waiting") return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      trail.fill(0);
+      phase = "formed";
+      progress = 1;
+      showText();
+      release();
+    });
+    screenObserver.observe(text);
+
     const resizeObserver = new ResizeObserver(() => {
       stale = true;
     });
@@ -373,6 +464,8 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
       "pointermove",
       (event) => {
         if (event.pointerType === "touch" || phase === "waiting" || reducedMotion.matches) return;
+        // The first move after the context was released only brings it back.
+        if (!state) return wake();
         const from = previous;
         const distance = from
           ? Math.hypot(event.clientX - from.clientX, event.clientY - from.clientY)
@@ -415,12 +508,19 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
         phase = "formed";
         progress = 1;
         showText();
+        release();
       },
       { signal },
     );
     canvas.addEventListener(
       "webglcontextlost",
-      () => {
+      (event) => {
+        if (releasing) {
+          // Our own release: keep the context restorable.
+          releasing = false;
+          event.preventDefault();
+          return;
+        }
         stop();
         showText();
       },
@@ -429,9 +529,13 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
 
     teardown = () => {
       viewObserver.disconnect();
+      screenObserver.disconnect();
       resizeObserver.disconnect();
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
+      if (lose) release();
+      else if (state) {
+        state.gl.deleteBuffer(state.buffer);
+        state.gl.deleteProgram(state.program);
+      }
     };
   };
 

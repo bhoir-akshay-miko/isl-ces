@@ -17,7 +17,7 @@ const MAX_DPR = 1.75;
 /** Pointer position that is too far away to stir anything. */
 const AWAY = 9;
 
-const vertexSource = `
+export const vertexSource = `
 precision highp float;
 
 attribute vec4 a_data; // along the strand, across the sheet, layer, random
@@ -101,7 +101,7 @@ void main() {
 }
 `;
 
-const fragmentSource = `
+export const fragmentSource = `
 precision mediump float;
 varying vec4 v_color;
 void main() {

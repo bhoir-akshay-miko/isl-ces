@@ -14,7 +14,7 @@ const INTRO_SECONDS = 2.4;
 const NARROW_INTRO_START = 0.5;
 const isNarrow = () => window.matchMedia("(max-width: 760px)").matches;
 
-const vertexSource = `
+export const vertexSource = `
 precision highp float;
 
 attribute vec4 a_seed;  // along, across, two spare randoms
@@ -106,7 +106,7 @@ void main() {
 }
 `;
 
-const fragmentSource = `
+export const fragmentSource = `
 precision mediump float;
 varying vec4 v_color;
 void main() {

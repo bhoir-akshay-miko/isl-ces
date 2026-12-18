@@ -26,6 +26,13 @@ body {
   font-family: var(--font-body);
 }
 
+/* On phones the header stays on top, so menu links stop below it. */
+@media (max-width: 760px) {
+  [id] {
+    scroll-margin-top: 72px;
+  }
+}
+
 h1,
 h2,
 h3,

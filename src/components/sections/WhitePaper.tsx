@@ -20,7 +20,7 @@ export default function WhitePaper() {
           <Corners size={28} weight={3} color="var(--accent-light)" />
           <Image
             src={cover}
-            alt="Cover of the Kavach white paper"
+            alt="Cover of the white paper Deploying Physical AI: A Field Guide for Business Leaders"
             sizes="380px"
             className={styles.image}
           />

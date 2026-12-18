@@ -17,6 +17,10 @@ export function createProgram(gl: WebGLRenderingContext, vertex: string, fragmen
     if (!shader) return null;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) {
+      const kind = type === gl.VERTEX_SHADER ? "vertex" : "fragment";
+      console.error(`WebGL ${kind} shader:`, gl.getShaderInfoLog(shader));
+    }
     gl.attachShader(program, shader);
     gl.deleteShader(shader);
   }

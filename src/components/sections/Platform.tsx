@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import ChromaCurrent from "@/components/ui/ChromaCurrent";
 import Corners from "@/components/ui/Corners";
 import VaporText from "@/components/ui/VaporText";
+import PlatformIntro from "./PlatformIntro";
 import styles from "./Platform.module.css";
 
 type Step = {
@@ -72,18 +73,7 @@ export default function Platform() {
               How a machine thinks, <VaporText>in five steps</VaporText>
             </h2>
           </div>
-          <div data-reveal className={styles.intro}>
-            <p>
-              A physical AI system turns what a machine senses into how it moves. Inner Sky Labs
-              builds the models for every step, so the same stack can run an arm on a factory line,
-              a humanoid or a vehicle.
-            </p>
-            <p className={styles.strong}>
-              Most systems go straight from plan to motor. Ours puts{" "}
-              <span className="accent">Kavach</span> in between, so no action reaches the motors
-              without being checked.
-            </p>
-          </div>
+          <PlatformIntro />
         </div>
 
         <div data-reveal className={`${styles.label} ${styles.task}`}>

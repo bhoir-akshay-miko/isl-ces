@@ -228,4 +228,9 @@
   .intro {
     row-gap: 32px;
   }
+
+  /* Sized like the platform section's body copy. */
+  .text {
+    font-size: 1.05rem;
+  }
 }

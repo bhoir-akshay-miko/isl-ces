@@ -42,8 +42,13 @@
 }
 
 @media (max-width: 760px) {
+  /* Stays at the top while the page scrolls; the menu opens from it. */
   .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     padding-inline: 20px;
+    background: var(--bg);
   }
 
   .brand {
