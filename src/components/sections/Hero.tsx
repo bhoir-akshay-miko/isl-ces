@@ -16,18 +16,17 @@ export default function Hero() {
           <VaporText>you can trust</VaporText>
         </h1>
         <p className={styles.intro}>
-          Perception, action and safety models for machines that work in the real world, with Kavach
-          checking every action before a machine moves. Come meet the team.
+          A neuro-symbolic modular platform for physical AI. Machines that act, and a layer that decides whether they may.
         </p>
         <div className={styles.actions}>
           <ButtonLink href="#meet">Book a meeting at CES</ButtonLink>
           <ButtonLink href="#whitepaper" variant="outline">
-            Get the Kavach white paper
+            Get the white paper
           </ButtonLink>
         </div>
         <div className={styles.location}>
           <div>BOOTH {site.booth}</div>
-          <div>HALL {site.hall}</div>
+          <div>{site.hall}</div>
           <div>LAS VEGAS CONVENTION CENTER</div>
         </div>
       </div>

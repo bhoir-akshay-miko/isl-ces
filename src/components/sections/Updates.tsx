@@ -12,8 +12,7 @@ export default function Updates() {
             Sign up <VaporText>for updates</VaporText>
           </h2>
           <p data-reveal className={`lead ${styles.text}`}>
-            News from CES, the Kavach white paper launch and new models, straight to your inbox.
-            Unsubscribe any time.
+            News, white papers and new release announcements, straight in your inbox.
           </p>
         </div>
         <UpdatesForm />

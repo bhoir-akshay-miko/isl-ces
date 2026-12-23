@@ -7,7 +7,7 @@ import styles from "./Header.module.css";
 const links = [
   { href: "#booth", label: "Meet the Team" },
   { href: "#platform", label: "Platform" },
-  { href: "#kavach", label: "Kavach" },
+  // { href: "#kavach", label: "Kavach" },
   { href: "#whitepaper", label: "White Paper" },
 ];
 

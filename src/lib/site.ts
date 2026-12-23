@@ -8,8 +8,8 @@ export const site = {
   emails: ["ceo@innerskylabs.ai", "press@innerskylabs.com"],
   // TODO: LinkedIn and X still point at the generic home pages.
   social: [
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "X", href: "https://x.com" },
-    { label: "Instagram", href: "https://www.instagram.com/innerskylabs" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/innerskylabs/" },
+    { label: "X", href: "https://x.com/innerskylabs" },
+    { label: "Instagram", href: "https://www.instagram.com/innerskylabs/" },
   ],
 };

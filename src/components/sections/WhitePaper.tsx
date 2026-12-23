@@ -6,10 +6,10 @@ import WhitePaperForm from "./WhitePaperForm";
 import styles from "./WhitePaper.module.css";
 
 const topics = [
-  "Why safety has to be a model, not a policy",
-  "How Kavach checks force, speed, reach and workspace before every action",
-  "Benchmark results, and how Kavach grew from language to physical movement",
-  "Eight questions to ask any safety layer before you deploy",
+  "What physical AI is, and where it pays off today",
+  "Safety, explained: what can go wrong and how to prevent it",
+  "20 questions to ask any physical AI partner",
+  "A readiness checklist to take you from pilot to production",
 ];
 
 export default function WhitePaper() {
@@ -28,11 +28,10 @@ export default function WhitePaper() {
         <div className={styles.copy}>
           <div data-reveal className="eyebrow">THE KAVACH WHITE PAPER · 12 PAGES</div>
           <h2 data-reveal="fade" className="display section-title">
-            What it takes to trust <VaporText>a machine that moves</VaporText>
+            Put machines to work  <VaporText>without the guesswork</VaporText>
           </h2>
           <p data-reveal className="lead">
-            How a runtime safety layer makes physical AI safe enough to work next to people, and
-            what to ask of any system that claims to.
+            A practical, 15-page guide to physical AI: how to understand the risks, choose the right partner and move from pilot to production.
           </p>
           <ul className={styles.topics}>
             {topics.map((topic) => (
