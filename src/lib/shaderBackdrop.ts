@@ -6,7 +6,7 @@ export const TRAIL = 8;
 type Options = {
   /**
    * Fragment shader. Besides `colors`, it may use: u_scale (device px per CSS
-   * px), u_height (CSS px), u_time, u_intro (0–1 fade-in) and u_trail[TRAIL]
+   * px), u_width and u_height (CSS px), u_time, u_intro (0–1 fade-in) and u_trail[TRAIL]
    * (x, y in CSS px from the top left, strength, age in seconds).
    */
   fragment: string;
@@ -43,6 +43,7 @@ export function shaderBackdrop(options: Options) {
     const { signal } = controller;
     const uniform = (name: string) => gl.getUniformLocation(program, name);
     const uScale = uniform("u_scale");
+    const uWidth = uniform("u_width");
     const uHeight = uniform("u_height");
     const uTime = uniform("u_time");
     const uIntro = uniform("u_intro");
@@ -117,6 +118,7 @@ export function shaderBackdrop(options: Options) {
       canvas.height = Math.round(height * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(uScale, scale);
+      gl.uniform1f(uWidth, width);
       gl.uniform1f(uHeight, height);
       draw();
     };

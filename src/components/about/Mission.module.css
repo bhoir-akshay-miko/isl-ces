@@ -1,11 +1,12 @@
-.backdrop [data-shade] {
-  background: linear-gradient(
-    180deg,
-    var(--bg),
-    rgba(10, 14, 13, 0.72) 25%,
-    rgba(10, 14, 13, 0.82) 75%,
-    var(--bg)
-  );
+/* The home page's meet section shade: blends the edges into the page and keeps
+   the text readable over the wash. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--bg), transparent 18% 82%, var(--bg)),
+    rgba(10, 14, 13, 0.6);
 }
 
 .grid {
@@ -153,10 +154,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .backdrop img {
-    animation: pan 30s var(--ease) infinite alternate;
-  }
-
   .belief::before {
     transition: transform 0.8s var(--ease-out);
   }
@@ -169,15 +166,6 @@
 @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .words span:not([data-lit]) {
     opacity: 0.14;
-  }
-}
-
-@keyframes pan {
-  from {
-    transform: scale(1.08) translateX(-2%);
-  }
-  to {
-    transform: scale(1.08) translateX(2%);
   }
 }
 

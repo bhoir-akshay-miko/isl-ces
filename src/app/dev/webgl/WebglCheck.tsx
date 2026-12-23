@@ -10,6 +10,8 @@ import GrainSilk, {
   fragmentSource as silkFragment,
   vertexSource as silkVertex,
 } from "@/components/ui/GrainSilk";
+import Ravine, { fragmentSource as ravineFragment } from "@/components/ui/Ravine";
+import WarpTwister, { fragmentSource as twisterFragment } from "@/components/ui/WarpTwister";
 import Watercolor, { fragmentSource as watercolorFragment } from "@/components/ui/Watercolor";
 import { vertexSource as backdropVertex } from "@/lib/shaderBackdrop";
 import { themeColor } from "@/lib/webgl";
@@ -19,6 +21,8 @@ const effects = [
   { name: "ChromaCurrent (platform)", vertex: backdropVertex, fragment: chromaFragment },
   { name: "Watercolor (meet)", vertex: backdropVertex, fragment: watercolorFragment },
   { name: "GrainMass (about hero)", vertex: massVertex, fragment: massFragment },
+  { name: "Ravine (about, who we are)", vertex: backdropVertex, fragment: ravineFragment },
+  { name: "WarpTwister (about, closing)", vertex: backdropVertex, fragment: twisterFragment },
 ];
 
 type Row = [label: string, value: string, ok?: boolean];
@@ -184,6 +188,12 @@ export default function WebglCheck() {
       </Box>
       <Box name="GrainMass">
         <GrainMass />
+      </Box>
+      <Box name="Ravine">
+        <Ravine />
+      </Box>
+      <Box name="WarpTwister">
+        <WarpTwister />
       </Box>
     </main>
   );

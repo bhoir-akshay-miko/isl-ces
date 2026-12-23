@@ -1,4 +1,4 @@
-import circuit from "@/assets/images/circuit.webp";
+import GlyphEmber from "@/components/ui/GlyphEmber";
 import { site } from "@/lib/site";
 import Section from "./Section";
 import Timeline from "./Timeline";
@@ -40,7 +40,7 @@ export default function Story() {
       eyebrow="OUR STORY"
       title={["Ten years", "*in the making*"]}
       numbered
-      backdrop={{ image: circuit, className: styles.backdrop, parallax: 0.08 }}
+      background={<GlyphEmber className={styles.ember} />}
     >
       <Timeline className={styles.timeline}>
         {events.map(({ date, title, text }) => (

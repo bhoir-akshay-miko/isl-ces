@@ -18,7 +18,7 @@ export default function AboutHero() {
           ABOUT INNER SKY LABS
         </div>
         <h1 className={`display ${styles.title}`}>
-          <Lines from={3} lines={["Machines that live", "safely *among*", "*people*"]} />
+          <Lines from={3} lines={["Machines that ", "live safely", "*among people*"]} />
         </h1>
         <p data-in="rise" className={`lead ${styles.intro}`} style={delay(7)}>
           We build the perception, action and safety models behind physical AI, with Kavach checking

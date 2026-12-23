@@ -238,6 +238,21 @@ function sampleText(text: HTMLElement, canvas: HTMLCanvasElement, texture: HTMLI
   return { data, count, width, height, dpr, font: font * dpr };
 }
 
+/** Resolves once the finite animations and transitions on the text's ancestors have ended. */
+function settled(text: HTMLElement) {
+  const moving = document.getAnimations().filter((animation) => {
+    const effect = animation.effect as KeyframeEffect | null;
+    const target = effect?.target;
+    return (
+      target instanceof Element &&
+      target !== text &&
+      target.contains(text) &&
+      Number.isFinite(effect?.getComputedTiming().endTime)
+    );
+  });
+  return Promise.all(moving.map((animation) => animation.finished.catch(() => {})));
+}
+
 function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
@@ -433,8 +448,13 @@ function start(text: HTMLElement, canvas: HTMLCanvasElement, host: HTMLElement) 
         if (!entry.isIntersecting) return;
         viewObserver.disconnect();
         if (reducedMotion.matches) return;
-        phase = "condensing";
-        wake();
+        // Let anything carrying the text into place (a line rising into view)
+        // finish first, so the grains gather where the text will rest.
+        void settled(text).then(() => {
+          if (signal.aborted) return;
+          phase = "condensing";
+          wake();
+        });
       },
       { threshold: 0.5 },
     );
@@ -571,7 +591,7 @@ export default function VaporText({ children }: { children: string }) {
 
   return (
     <span style={{ position: "relative" }}>
-      <span ref={textRef} className={`dust ${styles.text}`}>
+      <span ref={textRef} data-vapor="" className={`dust ${styles.text}`}>
         {children}
       </span>
       <canvas ref={canvasRef} aria-hidden="true" className={styles.canvas} />

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import chip from "@/assets/images/chip.jpg";
-import vein from "@/assets/images/midnight-vein.webp";
 import Corners from "@/components/ui/Corners";
+import Ravine from "@/components/ui/Ravine";
 import CountUp from "./CountUp";
 import Section, { delay } from "./Section";
 import styles from "./WhoWeAre.module.css";
@@ -22,26 +22,29 @@ export default function WhoWeAre() {
       eyebrow="WHO WE ARE"
       title={["The team behind", "*Miko*, building", "for *every machine*"]}
       numbered
-      backdrop={{ image: vein, className: styles.backdrop, parallax: 0.12 }}
+      background={
+        <>
+          <Ravine className={styles.ravine} />
+          <div aria-hidden="true" className={styles.shade} />
+        </>
+      }
     >
       <div className={styles.grid}>
         <div className={styles.copy}>
           <p data-in="rise" style={delay(1)}>
-            <strong>Inner Sky Labs is a physical AI company</strong> headquartered in Mumbai, with
-            offices in the US and UK. We build foundation models that help machines sense the world,
-            decide what to do, and check every action before it happens.
+            <strong>Inner Sky Labs is a physical AI company</strong> headquartered in Mumbai, with offices in the US and UK. 
           </p>
           <p data-in="rise" style={delay(2)}>
-            We are the company behind <strong>Miko</strong>, the AI companion robot for children. For
-            a decade, Miko’s safety system has decided what a robot may say to a child. That work
-            became the foundation for <strong>Kavach</strong>, our safety layer for machines that
-            move.
+            <strong>We build neuro-symbolic foundation models for physical AI</strong> (perception, action and safety models) that let machines live safely among people. Our safety layer, Kavach, verifies every action before a robot moves. 
           </p>
           <p data-in="rise" style={delay(3)}>
-            Founded in 2015 by three IIT Bombay alumni, we built the stack in stealth for ten years
-            and unveiled it in October 2026. Miko remains our consumer brand. Inner Sky Labs is the
-            company behind it, now opening the same technology to anyone building robots, vehicles
-            and smart machines.
+            ISL models run on <strong>500,000 robots</strong> across <strong>140+ countries</strong>.
+          </p>
+          <p data-in="rise" style={delay(4)}>
+            Founded in 2015 as the company behind Miko, consumer robotics company, ISL has seen its technology reach 500,000 robots across 140+ countries. We built the full stack in stealth for over a decade and unveiled it in October 2026. 
+          </p>
+          <p data-in="rise" style={delay(5)}>
+            Now we are opening our technology to companies building robots, vehicles and smart machines.
           </p>
         </div>
         <figure data-in="scale" className={styles.media}>

@@ -1,5 +1,5 @@
-import marble from "@/assets/images/teal-marble.jpg";
 import Corners from "@/components/ui/Corners";
+import Watercolor from "@/components/ui/Watercolor";
 import Section, { delay, Lines } from "./Section";
 import Words from "./Words";
 import styles from "./Mission.module.css";
@@ -46,7 +46,12 @@ export default function Mission() {
       eyebrow="MISSION & VISION"
       title={["Why we *exist*"]}
       numbered
-      backdrop={{ image: marble, className: styles.backdrop }}
+      background={
+        <>
+          <Watercolor />
+          <div aria-hidden="true" className={styles.shade} />
+        </>
+      }
     >
       <div className={styles.grid}>
         {statements.map(({ label, statement, text }, i) => (

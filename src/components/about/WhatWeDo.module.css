@@ -1,9 +1,18 @@
-.backdrop img {
-  opacity: 0.4;
+/* The home page's platform background, at the same strength. */
+.current {
+  opacity: 0.5;
 }
 
-.backdrop [data-shade] {
-  background: linear-gradient(to bottom, var(--bg), rgba(10, 14, 13, 0.5) 40%, var(--bg));
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--bg),
+    rgba(10, 14, 13, 0.45) 22% 80%,
+    var(--bg)
+  );
 }
 
 .classes {

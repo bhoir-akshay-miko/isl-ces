@@ -5,18 +5,16 @@
   text-align: center;
 }
 
-.backdrop img {
-  object-position: center 20%;
+.twister {
+  opacity: 0.5;
 }
 
-.backdrop [data-shade] {
-  background: linear-gradient(
-    180deg,
-    var(--bg),
-    rgba(10, 14, 13, 0.15) 35%,
-    rgba(10, 14, 13, 0.4) 70%,
-    var(--bg)
-  );
+/* Blends the twister's top and bottom into the page. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--bg), transparent 30% 70%, var(--bg));
 }
 
 /* Light, since the accent disappears into the glow behind it. */

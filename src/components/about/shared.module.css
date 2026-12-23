@@ -118,6 +118,11 @@
   display: inline-block;
 }
 
+/* Vapor drifts beyond the line, so stop clipping once the line has risen. */
+.line:has([data-vapor]) {
+  overflow: visible;
+}
+
 @media (max-width: 760px) {
   .section {
     padding: 40px 20px;
@@ -141,7 +146,8 @@
     scroll-behavior: smooth;
   }
 
-  .page :global(.dust) {
+  /* Not under vapor text, whose grains are painted from the texture at rest. */
+  .page :global(.dust):not([data-vapor]) {
     animation: dust 60s linear infinite;
   }
 
@@ -158,6 +164,11 @@
 
   .line > span {
     transition: transform 1.15s var(--ease-out) calc(var(--d, 0) * 110ms);
+  }
+
+  /* Stays clipped until the rise below has finished. */
+  .line:has([data-vapor]) {
+    transition: overflow 0s calc(1.15s + var(--d, 0) * 110ms) allow-discrete;
   }
 
   .rule::before {
@@ -178,6 +189,10 @@
 
   .line:not([data-seen]) > span {
     transform: translateY(110%);
+  }
+
+  .line:has([data-vapor]):not([data-seen]) {
+    overflow: hidden;
   }
 
   .rule:not([data-seen])::before {

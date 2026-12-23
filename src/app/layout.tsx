@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
+import { Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
 
 const body = Space_Grotesk({
@@ -9,9 +8,9 @@ const body = Space_Grotesk({
   weight: ["400", "500", "700"],
 });
 
-const display = localFont({
-  variable: "--font-gothic-no60",
-  src: "../assets/fonts/gothic-no60.woff2",
+const display = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
   weight: "400",
   display: "block",
 });

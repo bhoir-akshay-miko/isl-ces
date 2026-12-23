@@ -9,7 +9,7 @@
   --line-strong: #34453f;
   --field-bg: rgba(10, 14, 13, 0.85);
   --font-body: var(--font-space-grotesk), Arial, sans-serif;
-  --font-display: var(--font-gothic-no60), Arial, sans-serif;
+  --font-display: var(--font-unbounded), Arial, sans-serif;
 }
 
 *,

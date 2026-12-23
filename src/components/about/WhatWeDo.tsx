@@ -10,6 +10,7 @@ import quadruped from "@/assets/images/embodiments/quadruped.webp";
 import underwater from "@/assets/images/embodiments/underwater.webp";
 import waves from "@/assets/images/particle-waves.jpg";
 import radar from "@/assets/images/radar.webp";
+import ChromaCurrent from "@/components/ui/ChromaCurrent";
 import Section, { delay } from "./Section";
 import styles from "./WhatWeDo.module.css";
 
@@ -104,7 +105,12 @@ export default function WhatWeDo() {
       eyebrow="WHAT WE DO"
       title={["One stack,", "*three model classes*"]}
       intro="Perception models understand the world, action models decide what to do, and Kavach decides whether the machine may do it. Each model is versioned and licensed on its own, so partners can adopt one model or the full platform."
-      backdrop={{ image: waves, className: styles.backdrop, parallax: 0.1 }}
+      background={
+        <>
+          <ChromaCurrent className={styles.current} />
+          <div aria-hidden="true" className={styles.shade} />
+        </>
+      }
       wide
       after={<Embodiments />}
     >

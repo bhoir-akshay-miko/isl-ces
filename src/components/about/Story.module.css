@@ -1,10 +1,17 @@
-.backdrop img {
-  object-position: right center;
-  opacity: 0.5;
+/* Fire on the right only, fading out towards the timeline. */
+canvas.ember {
+  left: auto;
+  right: 0;
+  width: 70%;
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
 }
 
-.backdrop [data-shade] {
-  background: linear-gradient(90deg, var(--bg) 30%, rgba(10, 14, 13, 0.75));
+@media (max-width: 760px) {
+  canvas.ember {
+    width: 100%;
+  }
 }
 
 /* Timeline sets --progress (0–1) as the list scrolls past. */

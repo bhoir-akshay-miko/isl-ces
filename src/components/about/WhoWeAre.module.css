@@ -1,13 +1,17 @@
-.backdrop img {
-  opacity: 0.45;
+.ravine {
+  opacity: 0.5;
 }
 
-.backdrop [data-shade] {
+/* Keeps the text readable over the canyon, and blends its edges into the page. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     to bottom,
     var(--bg),
-    rgba(10, 14, 13, 0.6) 30%,
-    rgba(10, 14, 13, 0.8) 70%,
+    rgba(10, 14, 13, 0.35) 25%,
+    rgba(10, 14, 13, 0.55) 70%,
     var(--bg)
   );
 }
